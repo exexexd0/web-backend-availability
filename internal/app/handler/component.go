@@ -28,7 +28,7 @@ func (h *Handler) GetComponents(ctx *gin.Context) {
 		minUptime = &parsed
 	}
 
-	components, err := h.Repository.GetPublishedComponents(minUptime)
+	components, _, err := h.Repository.ListPublishedPage(minUptime, 100, 0)
 	if err != nil {
 		logrus.Error(err)
 		ctx.String(statusInternalServerError, "Не удалось загрузить компоненты")

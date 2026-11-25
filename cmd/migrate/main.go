@@ -42,4 +42,8 @@ func main() {
 	`).Error; err != nil {
 		panic("cant create draft uniqueness index")
 	}
+	if err := db.Exec(`CREATE INDEX IF NOT EXISTS idx_components_published_uptime_id ON components (uptime_percent, id) WHERE status = 'published'`).Error; err != nil {
+		panic("cant create pagination index")
+	}
+
 }

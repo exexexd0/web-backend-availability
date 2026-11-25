@@ -22,6 +22,27 @@ func (r *Repository) GetPublishedComponents(minUptime *float64) ([]ds.Component,
 	return components, nil
 }
 
+// ListPublishedPage limits database work and reports the filtered total.
+func (r *Repository) ListPublishedPage(minUptime *float64, limit, offset int) ([]ds.Component, int64, error) {
+	query := r.db.Model(&ds.Component{}).Where("status = ?", ds.StatusPublished)
+	if minUptime != nil {
+		query = query.Where("uptime_percent >= ?", *minUptime)
+	}
+	var total int64
+	if err := query.Count(&total).Error; err != nil {
+		return nil, 0, err
+	}
+	var items []ds.Component
+	err := query.Order("uptime_percent ASC NULLS LAST, id ASC").Limit(limit).Offset(offset).Find(&items).Error
+	return items, total, err
+}
+
+func (r *Repository) RandomPublishedComponents(limit int) ([]ds.Component, error) {
+	var components []ds.Component
+	err := r.db.Where("status = ?", ds.StatusPublished).Order("random()").Limit(limit).Find(&components).Error
+	return components, err
+}
+
 func (r *Repository) CountLikes(componentID uint) (int64, error) {
 	var count int64
 	err := r.db.Model(&ds.ComponentLike{}).Where("component_id = ?", componentID).Count(&count).Error

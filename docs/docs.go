@@ -36,6 +36,18 @@ const docTemplate = `{
                         "description": "Минимальная расчётная доступность",
                         "name": "uptime_percent",
                         "in": "query"
+                    },
+                    {
+                        "description": "Номер страницы",
+                        "in": "query",
+                        "name": "page",
+                        "type": "integer"
+                    },
+                    {
+                        "description": "Размер страницы от 1 до 100",
+                        "in": "query",
+                        "name": "limit",
+                        "type": "integer"
                     }
                 ],
                 "responses": {
@@ -656,6 +668,53 @@ const docTemplate = `{
                     }
                 }
             }
+        },
+        "/api/session-feed": {
+            "get": {
+                "summary": "Случайная лента сессии в Redis",
+                "tags": [
+                    "Услуги"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "parameters": [
+                    {
+                        "description": "Порядковый номер карточки",
+                        "in": "query",
+                        "name": "position",
+                        "type": "integer"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Карточка и номер в ленте",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "data": {
+                                    "$ref": "#/definitions/github_com_one-compressive_web-backend-availability_internal_app_ds.ComponentFeedSerializer"
+                                },
+                                "position": {
+                                    "type": "integer"
+                                },
+                                "batch": {
+                                    "type": "integer"
+                                },
+                                "batch_size": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Некорректный номер"
+                    },
+                    "404": {
+                        "description": "Услуги не найдены"
+                    }
+                }
+            }
         }
     },
     "definitions": {
@@ -805,9 +864,6 @@ const docTemplate = `{
             "properties": {
                 "data": {
                     "$ref": "#/definitions/github_com_one-compressive_web-backend-availability_internal_app_ds.ComponentDetailSerializer"
-                },
-                "status": {
-                    "type": "string"
                 }
             }
         },
@@ -816,9 +872,6 @@ const docTemplate = `{
             "properties": {
                 "data": {
                     "$ref": "#/definitions/github_com_one-compressive_web-backend-availability_internal_app_ds.ComponentFeedSerializer"
-                },
-                "status": {
-                    "type": "string"
                 }
             }
         },
@@ -831,8 +884,17 @@ const docTemplate = `{
                         "$ref": "#/definitions/github_com_one-compressive_web-backend-availability_internal_app_ds.ComponentListSerializer"
                     }
                 },
-                "status": {
-                    "type": "string"
+                "total": {
+                    "type": "integer"
+                },
+                "page": {
+                    "type": "integer"
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "query_ms": {
+                    "type": "number"
                 }
             }
         },
@@ -860,9 +922,6 @@ const docTemplate = `{
             "properties": {
                 "data": {
                     "$ref": "#/definitions/internal_app_handler.deleteData"
-                },
-                "status": {
-                    "type": "string"
                 }
             }
         },
@@ -871,10 +930,6 @@ const docTemplate = `{
             "properties": {
                 "message": {
                     "type": "string"
-                },
-                "status": {
-                    "type": "string",
-                    "example": "fail"
                 }
             }
         },
@@ -902,9 +957,6 @@ const docTemplate = `{
             "properties": {
                 "data": {
                     "$ref": "#/definitions/internal_app_handler.likeData"
-                },
-                "status": {
-                    "type": "string"
                 }
             }
         },
@@ -927,9 +979,6 @@ const docTemplate = `{
             "properties": {
                 "data": {
                     "$ref": "#/definitions/internal_app_handler.loginData"
-                },
-                "status": {
-                    "type": "string"
                 }
             }
         },
@@ -937,9 +986,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "message": {
-                    "type": "string"
-                },
-                "status": {
                     "type": "string"
                 }
             }
@@ -960,9 +1006,6 @@ const docTemplate = `{
             "properties": {
                 "data": {
                     "$ref": "#/definitions/github_com_one-compressive_web-backend-availability_internal_app_ds.User"
-                },
-                "status": {
-                    "type": "string"
                 }
             }
         }

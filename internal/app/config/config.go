@@ -54,6 +54,13 @@ func NewConfig() (*Config, error) {
 	if err := viper.Unmarshal(cfg); err != nil {
 		return nil, err
 	}
+	if text := os.Getenv("SERVICE_PORT"); text != "" {
+		port, err := strconv.Atoi(text)
+		if err != nil || port < 1 || port > 65535 {
+			return nil, fmt.Errorf("SERVICE_PORT must be between 1 and 65535")
+		}
+		cfg.ServicePort = port
+	}
 	if cfg.JWT.Token == "" {
 		return nil, fmt.Errorf("jwt token is empty")
 	}

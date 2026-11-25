@@ -3,18 +3,19 @@ package handler
 import "github.com/one-compressive/web-backend-availability/internal/app/ds"
 
 type componentListResponse struct {
-	Status string                       `json:"status"`
-	Data   []ds.ComponentListSerializer `json:"data"`
+	Data    []ds.ComponentListSerializer `json:"data"`
+	Total   int64                        `json:"total"`
+	Page    int                          `json:"page"`
+	Limit   int                          `json:"limit"`
+	QueryMS float64                      `json:"query_ms"`
 }
 
 type componentDetailResponse struct {
-	Status string                       `json:"status"`
-	Data   ds.ComponentDetailSerializer `json:"data"`
+	Data ds.ComponentDetailSerializer `json:"data"`
 }
 
 type componentFeedResponse struct {
-	Status string                     `json:"status"`
-	Data   ds.ComponentFeedSerializer `json:"data"`
+	Data ds.ComponentFeedSerializer `json:"data"`
 }
 
 type publishRequest struct {
@@ -31,8 +32,7 @@ type deleteData struct {
 }
 
 type deleteResponse struct {
-	Status string     `json:"status"`
-	Data   deleteData `json:"data"`
+	Data deleteData `json:"data"`
 }
 
 type likeData struct {
@@ -41,6 +41,5 @@ type likeData struct {
 }
 
 type likeResponse struct {
-	Status string   `json:"status"`
-	Data   likeData `json:"data"`
+	Data likeData `json:"data"`
 }

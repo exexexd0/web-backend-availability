@@ -26,22 +26,18 @@ type loginData struct {
 }
 
 type loginResponse struct {
-	Status string    `json:"status"`
-	Data   loginData `json:"data"`
+	Data loginData `json:"data"`
 }
 
 type userResponse struct {
-	Status string  `json:"status"`
-	Data   ds.User `json:"data"`
+	Data ds.User `json:"data"`
 }
 
 type messageResponse struct {
-	Status  string `json:"status"`
 	Message string `json:"message"`
 }
 
 type errorResponse struct {
-	Status  string `json:"status" example:"fail"`
 	Message string `json:"message"`
 }
 
@@ -85,8 +81,7 @@ func (h *Handler) RegisterAPI(ctx *gin.Context) {
 	}
 
 	ctx.JSON(statusCreated, gin.H{
-		"status": "success",
-		"data":   user,
+		"data": user,
 	})
 }
 
@@ -137,7 +132,6 @@ func (h *Handler) LoginAPI(ctx *gin.Context) {
 	}
 
 	ctx.JSON(statusOK, loginResponse{
-		Status: "success",
 		Data: loginData{
 			ExpiresIn:   token.ExpiresIn,
 			AccessToken: token.AccessToken,
@@ -176,7 +170,6 @@ func (h *Handler) LogoutAPI(ctx *gin.Context) {
 	}
 
 	ctx.JSON(statusOK, messageResponse{
-		Status:  "success",
 		Message: "выход выполнен",
 	})
 }

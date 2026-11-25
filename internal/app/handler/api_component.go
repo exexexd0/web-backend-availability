@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"time"
 	"unicode/utf8"
 
 	"github.com/gin-gonic/gin"
@@ -58,6 +59,8 @@ func (h *Handler) optionalUser(ctx *gin.Context) *ds.User {
 // @Tags         Услуги
 // @Produce      json
 // @Param        uptime_percent query number false "Минимальная расчётная доступность"
+// @Param        page query int false "Номер страницы"
+// @Param        limit query int false "Количество записей (1–100)"
 // @Success      200 {object} componentListResponse
 // @Failure      400 {object} errorResponse
 // @Failure      401 {object} errorResponse
@@ -81,7 +84,14 @@ func (h *Handler) GetComponentsAPI(ctx *gin.Context) {
 		minUptime = &parsed
 	}
 
-	components, err := h.Repository.GetPublishedComponents(minUptime)
+	page, limit, err := paginationParams(ctx)
+	if err != nil {
+		h.errorHandler(ctx, statusBadRequest, err)
+		return
+	}
+	start := time.Now()
+	components, total, err := h.Repository.ListPublishedPage(minUptime, limit, (page-1)*limit)
+	elapsed := time.Since(start)
 	if err != nil {
 		h.errorHandler(ctx, statusInternalServerError, fmt.Errorf("не удалось загрузить услуги"))
 		return
@@ -98,8 +108,7 @@ func (h *Handler) GetComponentsAPI(ctx *gin.Context) {
 	}
 
 	ctx.JSON(statusOK, gin.H{
-		"status": "success",
-		"data":   items,
+		"data": items, "total": total, "page": page, "limit": limit, "query_ms": float64(elapsed.Microseconds()) / 1000,
 	})
 }
 
@@ -304,8 +313,7 @@ func (h *Handler) AddComponentAPI(ctx *gin.Context) {
 	}
 
 	ctx.JSON(statusCreated, gin.H{
-		"status": "success",
-		"data":   newDetail(*draft, 0),
+		"data": newDetail(*draft, 0),
 	})
 }
 
@@ -415,7 +423,6 @@ func (h *Handler) DeleteComponentAPI(ctx *gin.Context) {
 	}
 
 	ctx.JSON(statusOK, gin.H{
-		"status": "success",
 		"data": gin.H{
 			"id": id,
 		},
@@ -472,7 +479,6 @@ func (h *Handler) LikeComponentAPI(ctx *gin.Context) {
 	}
 
 	ctx.JSON(statusOK, gin.H{
-		"status": "success",
 		"data": gin.H{
 			"component_id": id,
 			"value":        *body.Value,
@@ -487,8 +493,7 @@ func (h *Handler) writeComponentDetail(ctx *gin.Context, component *ds.Component
 		return
 	}
 	ctx.JSON(statusOK, gin.H{
-		"status": "success",
-		"data":   newDetail(*component, likesCount),
+		"data": newDetail(*component, likesCount),
 	})
 }
 
@@ -508,8 +513,7 @@ func (h *Handler) writeFeed(ctx *gin.Context, component *ds.Component, userID ui
 		isLiked = 1
 	}
 	ctx.JSON(statusOK, gin.H{
-		"status": "success",
-		"data":   newFeed(*component, likesCount, isLiked),
+		"data": newFeed(*component, likesCount, isLiked),
 	})
 }
 

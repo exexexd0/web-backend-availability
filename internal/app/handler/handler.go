@@ -111,6 +111,7 @@ func (h *Handler) RegisterHandler(router *gin.Engine) {
 	api.POST("/users/login", h.LoginAPI)
 
 	api.GET("/components", h.OptionalAuth(), h.GetComponentsAPI)
+	api.GET("/session-feed", h.OptionalAuth(), h.GetSessionFeed)
 	api.GET("/components/feed", h.OptionalAuth(), h.GetFeedAPI)
 	api.GET("/components/feed/:id", h.OptionalAuth(), h.GetFeedByIDAPI)
 
@@ -127,7 +128,6 @@ func (h *Handler) RegisterHandler(router *gin.Engine) {
 func (h *Handler) errorHandler(ctx *gin.Context, errorStatusCode int, err error) {
 	logrus.Error(err.Error())
 	ctx.JSON(errorStatusCode, gin.H{
-		"status":  "fail",
 		"message": err.Error(),
 	})
 }

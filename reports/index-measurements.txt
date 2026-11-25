@@ -1,0 +1,42 @@
+WITHOUT INDEX
+DROP INDEX
+ANALYZE
+                                                        QUERY PLAN                                                        
+--------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=4446.15..4446.20 rows=20 width=194) (actual time=15.319..15.323 rows=20 loops=1)
+   Buffers: shared hit=2949
+   ->  Sort  (cost=4446.15..4446.40 rows=103 width=194) (actual time=15.316..15.318 rows=20 loops=1)
+         Sort Key: uptime_percent, id
+         Sort Method: top-N heapsort  Memory: 33kB
+         Buffers: shared hit=2949
+         ->  Seq Scan on components  (cost=0.00..4443.40 rows=103 width=194) (actual time=4.665..15.222 rows=100 loops=1)
+               Filter: ((uptime_percent >= '99.99'::real) AND ((status)::text = 'published'::text))
+               Rows Removed by Filter: 99927
+               Buffers: shared hit=2943
+ Planning:
+   Buffers: shared hit=135
+ Planning Time: 0.767 ms
+ Execution Time: 15.381 ms
+(14 rows)
+
+API query_ms: 31.012 total: 100
+API query_ms: 28.322 total: 100
+API query_ms: 35.563 total: 100
+WITH INDEX
+ANALYZE
+                                                                         QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..80.38 rows=20 width=193) (actual time=0.102..0.231 rows=20 loops=1)
+   Buffers: shared hit=20 read=3
+   ->  Index Scan using idx_components_published_uptime_id on components  (cost=0.42..408.24 rows=102 width=193) (actual time=0.101..0.227 rows=20 loops=1)
+         Index Cond: (uptime_percent >= '99.99'::real)
+         Buffers: shared hit=20 read=3
+ Planning:
+   Buffers: shared hit=153 read=1
+ Planning Time: 0.936 ms
+ Execution Time: 0.266 ms
+(9 rows)
+
+API query_ms: 2.738 total: 100
+API query_ms: 1.353 total: 100
+API query_ms: 1.936 total: 100
