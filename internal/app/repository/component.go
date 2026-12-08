@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"math/rand/v2"
 	"time"
 
 	"github.com/one-compressive/web-backend-availability/internal/app/ds"
@@ -111,10 +112,18 @@ func (r *Repository) CreateDraft(draft ds.Component) (*ds.Component, error) {
 
 	draft.Status = ds.StatusDraft
 	draft.CreatedAt = time.Now()
+	draft.AngleX = rand.Float64() * 360
+	draft.AngleY = rand.Float64() * 360
 	if err := r.db.Create(&draft).Error; err != nil {
 		return nil, err
 	}
 	return &draft, nil
+}
+
+func (r *Repository) UpdateComponentAngles(id uint, x, y float64) (bool, error) {
+	result := r.db.Model(&ds.Component{}).Where("id = ? AND status = ?", id, ds.StatusPublished).
+		Updates(map[string]any{"angle_x": x, "angle_y": y})
+	return result.RowsAffected != 0, result.Error
 }
 
 func (r *Repository) PublishComponent(id uint, uptimePercent, systemImpact float32) error {

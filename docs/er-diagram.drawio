@@ -66,7 +66,7 @@
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="components" value="Компонент системы — услуга (components)" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;fontSize=14;" parent="1" vertex="1">
-                    <mxGeometry x="425" y="75" width="380" height="316" as="geometry" />
+                    <mxGeometry x="425" y="75" width="380" height="394" as="geometry" />
                 </mxCell>
                 <mxCell id="c_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;html=1;" parent="components" vertex="1">
                     <mxGeometry y="30" width="380" height="26" as="geometry" />
@@ -266,6 +266,42 @@
                         <mxRectangle width="155" height="26" as="alternateBounds" />
                     </mxGeometry>
                 </mxCell>
+                <mxCell id="c_model_url" style="shape=tableRow;horizontal=0;html=1;" parent="components" vertex="1">
+                    <mxGeometry y="316" width="380" height="26" as="geometry" />
+                </mxCell>
+                <mxCell id="c_model_url_0" value="NN" style="shape=partialRectangle;html=1;align=left;spacingLeft=6;whiteSpace=wrap;right=1;" parent="c_model_url" vertex="1">
+                    <mxGeometry x="0" width="50" height="26" as="geometry" />
+                </mxCell>
+                <mxCell id="c_model_url_1" value="model_url" style="shape=partialRectangle;html=1;align=left;spacingLeft=6;whiteSpace=wrap;right=1;" parent="c_model_url" vertex="1">
+                    <mxGeometry x="50" width="175" height="26" as="geometry" />
+                </mxCell>
+                <mxCell id="c_model_url_2" value="VARCHAR(500)" style="shape=partialRectangle;html=1;align=left;spacingLeft=6;whiteSpace=wrap;right=0;" parent="c_model_url" vertex="1">
+                    <mxGeometry x="225" width="155" height="26" as="geometry" />
+                </mxCell>
+                <mxCell id="c_angle_x" style="shape=tableRow;horizontal=0;html=1;" parent="components" vertex="1">
+                    <mxGeometry y="342" width="380" height="26" as="geometry" />
+                </mxCell>
+                <mxCell id="c_angle_x_0" value="NN" style="shape=partialRectangle;html=1;align=left;spacingLeft=6;whiteSpace=wrap;right=1;" parent="c_angle_x" vertex="1">
+                    <mxGeometry x="0" width="50" height="26" as="geometry" />
+                </mxCell>
+                <mxCell id="c_angle_x_1" value="angle_x" style="shape=partialRectangle;html=1;align=left;spacingLeft=6;whiteSpace=wrap;right=1;" parent="c_angle_x" vertex="1">
+                    <mxGeometry x="50" width="175" height="26" as="geometry" />
+                </mxCell>
+                <mxCell id="c_angle_x_2" value="DOUBLE PRECISION" style="shape=partialRectangle;html=1;align=left;spacingLeft=6;whiteSpace=wrap;right=0;" parent="c_angle_x" vertex="1">
+                    <mxGeometry x="225" width="155" height="26" as="geometry" />
+                </mxCell>
+                <mxCell id="c_angle_y" style="shape=tableRow;horizontal=0;html=1;" parent="components" vertex="1">
+                    <mxGeometry y="368" width="380" height="26" as="geometry" />
+                </mxCell>
+                <mxCell id="c_angle_y_0" value="NN" style="shape=partialRectangle;html=1;align=left;spacingLeft=6;whiteSpace=wrap;right=1;" parent="c_angle_y" vertex="1">
+                    <mxGeometry x="0" width="50" height="26" as="geometry" />
+                </mxCell>
+                <mxCell id="c_angle_y_1" value="angle_y" style="shape=partialRectangle;html=1;align=left;spacingLeft=6;whiteSpace=wrap;right=1;" parent="c_angle_y" vertex="1">
+                    <mxGeometry x="50" width="175" height="26" as="geometry" />
+                </mxCell>
+                <mxCell id="c_angle_y_2" value="DOUBLE PRECISION" style="shape=partialRectangle;html=1;align=left;spacingLeft=6;whiteSpace=wrap;right=0;" parent="c_angle_y" vertex="1">
+                    <mxGeometry x="225" width="155" height="26" as="geometry" />
+                </mxCell>
                 <mxCell id="likes" value="Лайк компонента (component_likes)" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;fontSize=14;" parent="1" vertex="1">
                     <mxGeometry x="80" y="283" width="260" height="108" as="geometry" />
                 </mxCell>
@@ -340,6 +376,41 @@
                 </mxCell>
             </root>
         </mxGraphModel>
+    </diagram>
+    <diagram id="rotation-deploy" name="Развёртывание — межсервисное взаимодействие">
+        <mxGraphModel page="1" pageWidth="1169" pageHeight="827"><root><mxCell id="0"/><mxCell id="1" parent="0"/>
+            <mxCell id="react" value="«устройство» Браузер&lt;br&gt;React + Three.js" style="rounded=1;html=1;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="40" y="150" width="195" height="65" as="geometry"/></mxCell>
+            <mxCell id="proxy" value="«узел» Vite / reverse proxy&lt;br&gt;:3000" style="rounded=1;html=1;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="330" y="150" width="210" height="65" as="geometry"/></mxCell>
+            <mxCell id="go" value="«узел» Go / Gin&lt;br&gt;:8081" style="rounded=1;html=1;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="670" y="150" width="230" height="65" as="geometry"/></mxCell>
+            <mxCell id="nest" value="«узел» Node.js / NestJS&lt;br&gt;:3001" style="rounded=1;html=1;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="670" y="345" width="230" height="65" as="geometry"/></mxCell>
+            <mxCell id="minio" value="«контейнер» MinIO&lt;br&gt;media/models · :9000" style="rounded=1;html=1;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="330" y="345" width="210" height="55" as="geometry"/></mxCell>
+            <mxCell id="pg" value="«контейнер» PostgreSQL&lt;br&gt;components · :5432" style="rounded=1;html=1;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="630" y="515" width="200" height="55" as="geometry"/></mxCell>
+            <mxCell id="redis" value="«контейнер» Redis&lt;br&gt;лента и blacklist · :6379" style="rounded=1;html=1;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="915" y="315" width="218" height="55" as="geometry"/></mxCell>
+            <mxCell id="r1" value="HTTPS" style="html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="react" target="proxy"><mxGeometry relative="1" as="geometry"/></mxCell>
+            <mxCell id="r2" value="HTTP /api" style="html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="proxy" target="go"><mxGeometry relative="1" as="geometry"/></mxCell>
+            <mxCell id="r3" value="HTTP /media" style="html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="proxy" target="minio"><mxGeometry relative="1" as="geometry"/></mxCell>
+            <mxCell id="r4" value="S3 / HTTP" style="html=1;endArrow=block;labelBackgroundColor=#ffffff;exitX=0;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="go" target="minio"><mxGeometry relative="1" as="geometry"/></mxCell>
+            <mxCell id="r5" value="POST /api/components/rotate" style="html=1;endArrow=block;labelBackgroundColor=#ffffff;exitX=0.22;exitY=1;entryX=0.22;entryY=0;" edge="1" parent="1" source="go" target="nest"><mxGeometry relative="1" as="geometry"/></mxCell>
+            <mxCell id="r6" value="PUT /api/components/{id}/rotation" style="html=1;endArrow=block;labelBackgroundColor=#ffffff;exitX=0.8;exitY=0;entryX=0.8;entryY=1;" edge="1" parent="1" source="nest" target="go"><mxGeometry relative="1" as="geometry"/></mxCell>
+            <mxCell id="r7" value="SQL / TCP" style="html=1;endArrow=block;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.85;entryX=0;entryY=0.5;" edge="1" parent="1" source="go" target="pg"><mxGeometry relative="1" as="geometry"/></mxCell>
+            <mxCell id="r8" value="RESP / TCP" style="html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="go" target="redis"><mxGeometry relative="1" as="geometry"/></mxCell>
+        </root></mxGraphModel>
+    </diagram>
+    <diagram id="rotation-seq" name="Последовательность 2 — отложенный поворот">
+        <mxGraphModel page="1" pageWidth="1169" pageHeight="827"><root><mxCell id="0"/><mxCell id="1" parent="0"/>
+            <mxCell id="life0" value="React / Three.js" style="shape=umlLifeline;perimeter=lifelinePerimeter;container=1;whiteSpace=wrap;html=1;size=50;" vertex="1" parent="1"><mxGeometry x="100" y="40" width="125" height="530" as="geometry"/></mxCell>
+            <mxCell id="life1" value="Go / Gin" style="shape=umlLifeline;perimeter=lifelinePerimeter;container=1;whiteSpace=wrap;html=1;size=50;" vertex="1" parent="1"><mxGeometry x="450" y="40" width="125" height="530" as="geometry"/></mxCell>
+            <mxCell id="life2" value="NestJS" style="shape=umlLifeline;perimeter=lifelinePerimeter;container=1;whiteSpace=wrap;html=1;size=50;" vertex="1" parent="1"><mxGeometry x="800" y="40" width="125" height="530" as="geometry"/></mxCell>
+            <mxCell id="msg0" value="1. GET /api/session-feed?position=1&amp;amp;next=true" style="html=1;endArrow=block;labelBackgroundColor=#ffffff;exitX=0.5;entryX=0.5;exitY=0.16;entryY=0.16;" edge="1" parent="1" source="life0" target="life1"><mxGeometry relative="1" as="geometry"/></mxCell>
+            <mxCell id="msg1" value="2. POST /api/components/rotate (id=7, x=10°, y=20°)" style="html=1;endArrow=block;labelBackgroundColor=#ffffff;exitX=0.5;entryX=0.5;exitY=0.25;entryY=0.25;" edge="1" parent="1" source="life1" target="life2"><mxGeometry relative="1" as="geometry"/></mxCell>
+            <mxCell id="msg2" value="3. 200 OK · таймер 5–10 с" style="html=1;endArrow=block;labelBackgroundColor=#ffffff;exitX=0.5;entryX=0.5;exitY=0.33;entryY=0.33;dashed=1;endArrow=open;" edge="1" parent="1" source="life2" target="life1"><mxGeometry relative="1" as="geometry"/></mxCell>
+            <mxCell id="msg3" value="4. 200 OK · id=7, x=10°, y=20°" style="html=1;endArrow=block;labelBackgroundColor=#ffffff;exitX=0.5;entryX=0.5;exitY=0.41;entryY=0.41;dashed=1;endArrow=open;" edge="1" parent="1" source="life1" target="life0"><mxGeometry relative="1" as="geometry"/></mxCell>
+            <mxCell id="poll-note" value="Short Polling по ID каждые 1 с. Промежуточные GET и ответы опущены." style="shape=note;html=1;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="205" y="296" width="235" height="58" as="geometry"/></mxCell>
+            <mxCell id="msg6" value="7. PUT /api/components/7/rotation · ROTATE08, x=40°, y=65°" style="html=1;endArrow=block;labelBackgroundColor=#ffffff;exitX=0.5;entryX=0.5;exitY=0.72;entryY=0.72;" edge="1" parent="1" source="life2" target="life1"><mxGeometry relative="1" as="geometry"/></mxCell>
+            <mxCell id="msg7" value="8. 204 · углы сохранены в PostgreSQL" style="html=1;endArrow=block;labelBackgroundColor=#ffffff;exitX=0.5;entryX=0.5;exitY=0.8;entryY=0.8;dashed=1;endArrow=open;" edge="1" parent="1" source="life1" target="life2"><mxGeometry relative="1" as="geometry"/></mxCell>
+            <mxCell id="msg8" value="9. GET /api/components/feed/7" style="html=1;endArrow=block;labelBackgroundColor=#ffffff;exitX=0.5;entryX=0.5;exitY=0.89;entryY=0.89;" edge="1" parent="1" source="life0" target="life1"><mxGeometry relative="1" as="geometry"/></mxCell>
+            <mxCell id="msg9" value="10. 200 OK · x=40°, y=65° → Three.js" style="html=1;endArrow=block;labelBackgroundColor=#ffffff;exitX=0.5;entryX=0.5;exitY=0.97;entryY=0.97;dashed=1;endArrow=open;" edge="1" parent="1" source="life1" target="life0"><mxGeometry relative="1" as="geometry"/></mxCell>
+        </root></mxGraphModel>
     </diagram>
     <diagram id="class-lab3" name="Диаграмма классов">
         <mxGraphModel dx="249" dy="551" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">

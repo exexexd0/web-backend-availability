@@ -60,6 +60,9 @@ type Component struct {
 	Status        Status     `gorm:"type:varchar(20);not null" json:"-"`
 	ImageURL      string     `gorm:"type:varchar(500);not null;default:''" json:"image_url"`
 	VideoURL      string     `gorm:"type:varchar(500);not null;default:''" json:"video_url"`
+	ModelURL      string     `gorm:"type:varchar(500);not null;default:''" json:"model_url"`
+	AngleX        float64    `gorm:"not null;default:0" json:"angle_x"`
+	AngleY        float64    `gorm:"not null;default:0" json:"angle_y"`
 	ConfigType    ConfigType `gorm:"type:varchar(30);not null;default:''" json:"config_type"`
 	UptimePercent *float32   `gorm:"type:real" json:"uptime_percent"`
 	SystemImpact  *float32   `gorm:"type:real" json:"system_impact"`

@@ -28,6 +28,9 @@ var systemFormFields = []string{
 	"completed_at",
 	"image_url",
 	"video_url",
+	"model_url",
+	"angle_x",
+	"angle_y",
 }
 
 func (h *Handler) currentUser(ctx *gin.Context) (*ds.User, bool) {
@@ -117,6 +120,7 @@ func (h *Handler) GetComponentsAPI(ctx *gin.Context) {
 // @Description  Доступна без авторизации. Возвращает первую опубликованную услугу. is_liked равен 1, если пользователь из JWT лайкнул услугу, иначе 0.
 // @Tags         Услуги
 // @Produce      json
+// @Param        next query bool false "Запустить отложенный поворот 3D-модели"
 // @Success      200 {object} componentFeedResponse
 // @Failure      401 {object} errorResponse
 // @Failure      404 {object} errorResponse
@@ -148,7 +152,7 @@ func (h *Handler) GetFeedAPI(ctx *gin.Context) {
 // @Tags         Услуги
 // @Produce      json
 // @Param        id path int true "Идентификатор услуги"
-// @Param        next query bool false "Следующая опубликованная услуга"
+// @Param        next query bool false "Следующий опубликованный компонент и запуск его поворота"
 // @Success      200 {object} componentFeedResponse
 // @Failure      400 {object} errorResponse
 // @Failure      401 {object} errorResponse
@@ -242,6 +246,7 @@ func (h *Handler) GetDraftAPI(ctx *gin.Context) {
 // @Param        config_type formData string true "Тип конфигурации" Enums(Single Node, Clustering, Replication)
 // @Param        image formData file false "Изображение"
 // @Param        video formData file false "Видео"
+// @Param        model formData file false "3D-модель glTF 2.0 (.glb)"
 // @Success      201 {object} componentDetailResponse
 // @Failure      400 {object} errorResponse
 // @Failure      401 {object} errorResponse
@@ -299,12 +304,17 @@ func (h *Handler) AddComponentAPI(ctx *gin.Context) {
 		return
 	}
 
+	modelName, ok := h.storeAPIFile(ctx, "model", "models", 50<<20, map[string]string{"model/gltf-binary": ".glb"})
+	if !ok {
+		return
+	}
 	draft, err := h.Repository.CreateDraft(ds.Component{
 		Name:        name,
 		Description: description,
 		ConfigType:  configType,
 		ImageURL:    imageName,
 		VideoURL:    videoName,
+		ModelURL:    modelName,
 		CreatorID:   user.ID,
 	})
 	if err != nil {
@@ -512,9 +522,9 @@ func (h *Handler) writeFeed(ctx *gin.Context, component *ds.Component, userID ui
 	if liked {
 		isLiked = 1
 	}
-	ctx.JSON(statusOK, gin.H{
-		"data": newFeed(*component, likesCount, isLiked),
-	})
+	if h.requestRotation(ctx, component) {
+		ctx.JSON(statusOK, gin.H{"data": newFeed(*component, likesCount, isLiked)})
+	}
 }
 
 func (h *Handler) storeAPIFile(ctx *gin.Context, field, folder string, maxSize int64, types map[string]string) (string, bool) {

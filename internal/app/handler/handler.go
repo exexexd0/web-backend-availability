@@ -114,6 +114,7 @@ func (h *Handler) RegisterHandler(router *gin.Engine) {
 	api.GET("/session-feed", h.OptionalAuth(), h.GetSessionFeed)
 	api.GET("/components/feed", h.OptionalAuth(), h.GetFeedAPI)
 	api.GET("/components/feed/:id", h.OptionalAuth(), h.GetFeedByIDAPI)
+	api.PUT("/components/:id/rotation", h.UpdateComponentRotation)
 
 	creator := api.Group("")
 	creator.Use(h.RequireAuth(role.Creator, role.Moderator))
@@ -158,6 +159,9 @@ func (h *Handler) resolveStoredMedia(value, fallback string) string {
 // sniffContentType распознаёт обычный mp4 по боксу ftyp.
 // DetectContentType считает video/mp4 только часть файлов, у которых марка содержит буквы mp4.
 func sniffContentType(head []byte) string {
+	if len(head) >= 12 && string(head[:8]) == "glTF\x02\x00\x00\x00" {
+		return "model/gltf-binary"
+	}
 	if len(head) >= 8 && string(head[4:8]) == "ftyp" {
 		return "video/mp4"
 	}

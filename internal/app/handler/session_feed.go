@@ -21,7 +21,25 @@ func paginationParams(ctx *gin.Context) (int, int, error) {
 	return page, limit, nil
 }
 
-// GetSessionFeed stores each numbered batch of up to 100 unique JSON cards in Redis.
+type sessionFeedResponse struct {
+	Data      ds.ComponentFeedSerializer `json:"data"`
+	Position  int                        `json:"position"`
+	Batch     int                        `json:"batch"`
+	BatchSize int                        `json:"batch_size"`
+	ExpiresIn int                        `json:"expires_in_seconds"`
+}
+
+// GetSessionFeed godoc
+// @Summary Случайная лента сессии в Redis
+// @Tags Услуги
+// @Produce json
+// @Param position query int false "Порядковый номер карточки"
+// @Param next query bool false "Запустить отложенный поворот 3D-модели"
+// @Success 200 {object} sessionFeedResponse
+// @Failure 400 {object} errorResponse
+// @Failure 404 {object} errorResponse
+// @Failure 502 {object} errorResponse
+// @Router /api/session-feed [get]
 func (h *Handler) GetSessionFeed(ctx *gin.Context) {
 	position, err := strconv.Atoi(ctx.DefaultQuery("position", "1"))
 	if err != nil || position < 1 || position > 10000000 {
@@ -87,7 +105,12 @@ func (h *Handler) GetSessionFeed(ctx *gin.Context) {
 		if liked {
 			likedInt = 1
 		}
-		ctx.JSON(200, gin.H{"data": newFeed(*item, likes, likedInt), "position": position, "batch": batch + 1, "batch_size": len(ids), "expires_in_seconds": int((24 * time.Hour).Seconds())})
+		if h.requestRotation(ctx, item) {
+			ctx.JSON(200, sessionFeedResponse{
+				Data: newFeed(*item, likes, likedInt), Position: position, Batch: batch + 1,
+				BatchSize: len(ids), ExpiresIn: int((24 * time.Hour).Seconds()),
+			})
+		}
 		return
 	}
 	h.errorHandler(ctx, 404, fmt.Errorf("доступные карточки не найдены"))
